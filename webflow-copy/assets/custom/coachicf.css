@@ -1,0 +1,187 @@
+/* ==================================================================
+   Coach ICF — corrections layered on top of the Webflow template.
+   Loaded after the template stylesheets.
+
+   Why this file exists: the homepage reuses components (pricing
+   cards, accordions, icon lists) that the original template only
+   used on other pages. Webflow ships a per-page optimised
+   stylesheet, so on this page those components arrived with no
+   desktop rules at all and every card collapsed into a single
+   12-column track (~99px wide).
+
+   The first block restores the authored component CSS, lifted
+   verbatim from the pricing page's stylesheet. Everything after it
+   is hand-written.
+   ================================================================== */
+
+/* ==================================================================
+   Restored template components (from the /pricing stylesheet)
+   ================================================================== */
+
+.accordion_wrap{border-bottom:1px solid var(--_theme---border);flex-flow:column;width:100%;display:flex}
+.accordion_content{padding-right:var(--_size---space--extra-large);overflow:hidden}
+.accordion_icon-wrap{flex:none;justify-content:center;align-items:center;width:1.5rem;height:1.5rem;display:flex}
+.accordion_title{padding-top:var(--_size---space--main);padding-bottom:var(--_size---space--main);grid-column-gap:var(--_size---space--medium);grid-row-gap:var(--_size---space--medium);cursor:pointer;justify-content:space-between;align-items:center;display:flex}
+.item_main_wrap{width:100%;padding-top:var(--_size---space--extra-small);padding-bottom:var(--_size---space--extra-small);grid-column-gap:var(--_size---space--small);grid-row-gap:var(--_size---space--small);justify-content:flex-start;align-items:center;display:flex}
+.item_main_text{color:var(--_theme---text);--_text-style---font-family:var(--_typography---font--primary-family);--_text-style---font-size:var(--_size---font-size--text-small);--_text-style---line-height:var(--_typography---line-height--1-5);--_text-style---font-weight:var(--_typography---font--primary-regular);--_text-style---letter-spacing:var(--_typography---letter-spacing--0em)}
+.card_pricing_wrap{width:100%;max-width:36rem;padding-top:var(--_size---space--large);padding-right:var(--_size---space--large);padding-bottom:var(--_size---space--large);padding-left:var(--_size---space--large);grid-column-gap:var(--_size---space--medium);grid-row-gap:var(--_size---space--medium);border-top-style:solid;border-top-width:1px;border-top-color:var(--_theme---border);border-right-style:solid;border-right-width:1px;border-right-color:var(--_theme---border);border-bottom-style:solid;border-bottom-width:1px;border-bottom-color:var(--_theme---border);border-left-style:solid;border-left-width:1px;border-left-color:var(--_theme---border);border-top-left-radius:var(--_size---radius--main);border-top-right-radius:var(--_size---radius--main);border-bottom-left-radius:var(--_size---radius--main);border-bottom-right-radius:var(--_size---radius--main);color:var(--_theme---text);flex-flow:column;grid-column:span 4;display:flex}
+.card_pricing_wrap:where(.w-variant-98b93382-1bc8-dc43-0509-6d50bb00a3c9){border-color:var(--_theme---background);background-color:var(--_theme---background);--_theme---background:var(--swatch--dark-secondary);--_theme---text:var(--swatch--light);--_theme---text-faded:var(--swatch--light-70);--_theme---border:color-mix(in srgb,var(--swatch--light)16%,transparent);--_theme---accent:var(--swatch--brand);--_theme---button-primary--text:var(--swatch--dark);--_theme---card\<deleted\|variable-54a97f6d-3ecb-15ba-fa73-e851c37d1af2\>:var(--swatch--dark-secondary);--_theme---button-primary--background-2:var(--swatch--light);--_theme---button-secondary--background:color-mix(in srgb,var(--swatch--light)8%,transparent);--_theme---button-primary--background:var(--swatch--brand);--_theme---button-primary--border:var(--swatch--brand);--_theme---button-primary--background-hover:var(--swatch--brand);--_theme---button-primary--border-hover:var(--swatch--brand);--_theme---button-primary--background-2-hover:var(--swatch--light);--_theme---button-primary--text-hover:var(--swatch--dark);--_theme---button-secondary--border:color-mix(in srgb,var(--swatch--light)8%,transparent);--_theme---button-secondary--background-2:var(--swatch--dark-secondary);--_theme---button-secondary--text:var(--swatch--light);--_theme---button-secondary--background-hover:color-mix(in srgb,var(--swatch--light)8%,transparent);--_theme---button-secondary--border-hover:color-mix(in srgb,var(--swatch--light)8%,transparent);--_theme---button-secondary--background-2-hover:var(--swatch--dark-secondary);--_theme---button-secondary--text-hover:var(--swatch--light)}
+.card_pricing_header{padding-bottom:var(--_size---space--medium);border-bottom:1px solid var(--_theme---border)}
+.card_pricing_title{grid-column-gap:var(--_size---space--medium);grid-row-gap:var(--_size---space--medium);flex-flow:column;display:flex}
+.card_pricing_content{grid-column-gap:var(--_size---space--huge);grid-row-gap:var(--_size---space--huge);flex-flow:column;flex:1;justify-content:space-between;display:flex}
+.card_pricing_row{grid-column-gap:.25rem;grid-row-gap:.25rem;align-items:baseline;display:flex}
+.card_pricing_subtext{color:var(--_theme---text-faded);font-size:var(--_text-style---font-size);text-transform:uppercase;--_text-style---font-family:var(--_typography---font--primary-family);--_text-style---font-size:var(--_size---font-size--text-small);--_text-style---line-height:var(--_typography---line-height--1-5);--_text-style---font-weight:var(--_typography---font--primary-regular);--_text-style---letter-spacing:var(--_typography---letter-spacing--0em)}
+.card_pricing_cta{flex-flow:column;display:flex}
+@media screen and (max-width:991px){
+  .card_stat_wrap,.card_pricing_wrap,.card_team_wrap{grid-column:span 6}
+}
+@media screen and (max-width:767px){
+  .accordion_content{padding-right:0}
+  .accordion_icon-wrap{width:1.125rem;height:1.125rem}
+  .card_pricing_wrap{max-width:none;padding-right:var(--_size---space--main);padding-left:var(--_size---space--main);grid-column:span 12}
+  .card_pricing_title.u-text-style-eyebrow{--_text-style---font-family:var(--_typography---font--primary-family);--_text-style---font-size:var(--_size---font-size--text-main);--_text-style---line-height:var(--_typography---line-height--1-5);--_text-style---font-weight:var(--_typography---font--primary-regular);--_text-style---letter-spacing:var(--_typography---letter-spacing--0em)}
+  .card_pricing_price.u-text-style-h3{--_text-style---font-family:var(--_typography---font--secondary-family);--_text-style---font-size:var(--_size---font-size--h2);--_text-style---line-height:var(--_typography---line-height--1-1);--_text-style---font-weight:var(--_typography---font--secondary-regular);--_text-style---letter-spacing:var(--_typography---letter-spacing--0-03em)}
+}
+/* ==================================================================
+   Layout corrections
+   ================================================================== */
+
+/* Icon-list rules the homepage stylesheet is also missing. Without a
+   size on .icon-slot the 100%-wide SVG inside it resolves against the
+   flex row and inflates every checklist item to roughly 190px tall.
+   Values copied from the pricing page. */
+.icon-slot {
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 1px;
+  opacity: 0.5;
+  display: flex;
+}
+
+.g_icon { width: 100%; max-width: 3rem; height: 100%; }
+
+/* The template drops to 6px of side padding on phones, which puts
+   text hard against the screen edge. */
+.u-container { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+
+/* 4-up on desktop for the 7 request cards and the 4 process steps.
+   The restored component CSS above already covers 2-up (<=991px)
+   and 1-up (<=767px). */
+@media (min-width: 992px) {
+  #request .card_pricing_wrap,
+  #process .card_pricing_wrap { grid-column: span 3; }
+}
+
+/* Cards that stand alone rather than inside a grid should fill the
+   row instead of stopping at the 36rem component cap. */
+#pricing .layout_vertical_wrap > .card_pricing_wrap,
+#webinar .card_pricing_wrap { max-width: none; }
+
+/* Even out card heights within a row. */
+.layout_vertical_grid.u-grid > .card_pricing_wrap { height: 100%; }
+
+/* ==================================================================
+   Typography
+   ================================================================== */
+
+/* The Russian headline runs about three times the length of the
+   template's English one, so the fixed 96px display size filled the
+   entire viewport and pushed the CTA below the fold.
+
+   Set the size token rather than font-size: the template resolves
+   font-size from this variable in a rule that outranks a plain
+   descendant selector. */
+.hero_visual_heading h1.g_heading {
+  --_text-style---font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1.12;
+}
+
+/* Section headings shipped at 72px — larger than the hero H1 once it
+   was scaled down, which inverts the hierarchy. */
+h2.g_heading.u-text-style-h2 {
+  --_text-style---font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+}
+
+/* Keep the reading measure comfortable on wide screens. */
+.hero_visual_description,
+.split_main_description .g_description,
+.footer_column.is-1 p { max-width: 62ch; }
+
+.card_pricing_description { line-height: 1.6; }
+
+/* ==================================================================
+   Hero
+   ================================================================== */
+
+/* The hero photo is bright and high-contrast; the light serif
+   headline sitting on it fails legibility without a scrim. */
+.hero_visual_bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(18, 14, 12, 0.85) 0%,
+    rgba(18, 14, 12, 0.62) 42%,
+    rgba(18, 14, 12, 0.18) 78%
+  );
+}
+
+/* ==================================================================
+   Accordion
+
+   Marked up as <details> so it opens and closes without the
+   page-specific Webflow interaction that only ships on /pricing.
+   ================================================================== */
+
+.accordion_wrap > summary { list-style: none; }
+.accordion_wrap > summary::-webkit-details-marker { display: none; }
+.accordion_icon { transition: transform 0.2s ease; }
+.accordion_wrap[open] .accordion_icon { transform: rotate(45deg); }
+.accordion_wrap > .accordion_content { padding-bottom: var(--_size---space--main); }
+
+/* ==================================================================
+   Mobile
+   ================================================================== */
+
+@media (max-width: 767px) {
+  .hero_visual_heading h1.g_heading {
+    --_text-style---font-size: clamp(1.75rem, 7.5vw, 2.5rem);
+  }
+
+  /* 14px body copy is too small to read comfortably on a phone. */
+  .hero_visual_description { font-size: 1rem; line-height: 1.6; }
+
+  .card_pricing_price { font-size: 1.75rem; }
+
+  /* The horizontal scrim leaves the right edge of the stacked mobile
+     headline sitting on the bright part of the photo. */
+  .hero_visual_bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 14, 12, 0.6) 0%,
+      rgba(18, 14, 12, 0.78) 55%,
+      rgba(18, 14, 12, 0.88) 100%
+    );
+  }
+}
+
+/* The header CTA lives inside the collapsed hamburger menu, so on a
+   phone there is no visible way to book a session. */
+.nav_cta_mobile { display: none; }
+
+@media (max-width: 991px) {
+  .nav_cta_mobile {
+    display: inline-flex;
+    margin-left: auto;
+    margin-right: 0.75rem;
+  }
+}
+
+/* Belt and braces: the badge is disabled at source by dropping
+   html[data-wf-domain], this stops it if the attribute ever returns. */
+.w-webflow-badge { display: none !important; }
