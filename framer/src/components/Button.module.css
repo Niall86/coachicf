@@ -1,0 +1,56 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast),
+    transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+/* Тёмно-бордовая основная кнопка. */
+.primary {
+  background-color: var(--c-dark);
+  color: var(--c-on-dark);
+}
+
+.primary:hover {
+  background-color: var(--c-dark-hover);
+}
+
+/* Второстепенная кнопка на светлом фоне (как в оригинале — без обводки). */
+.secondary {
+  background-color: var(--c-surface);
+  color: var(--c-ink);
+}
+
+.secondary:hover {
+  background-color: #ece7e2;
+}
+
+/* Акцентная красная кнопка внутри тёмного блока. */
+.accent {
+  background-color: var(--c-accent);
+  color: var(--c-on-dark);
+}
+
+.accent:hover {
+  background-color: var(--c-accent-hover);
+}
+
+.fullWidth {
+  width: 100%;
+}

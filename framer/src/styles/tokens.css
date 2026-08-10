@@ -1,0 +1,41 @@
+/* Дизайн-токены проекта: палитра, типографика, размеры контейнеров. */
+
+:root {
+  /* Палитра */
+  --c-bg: #f5f3ef;
+  --c-surface: #f4f1ee;
+  --c-card: #fffcf9;
+  --c-card-alt: #fcfbfa;
+  --c-ink: #151515;
+  --c-ink-strong: #141414;
+  --c-muted: #6b6b70;
+  --c-dark: #472220;
+  --c-dark-hover: #351917;
+  --c-accent: #b7202b;
+  --c-accent-hover: #9c1b24;
+  --c-on-dark: #fcfbfa;
+  --c-on-dark-muted: #f5f3ef;
+  --c-on-dark-eyebrow: #f0e0d4;
+  --c-line: rgba(21, 21, 21, 0.1);
+  --c-focus: #b7202b;
+
+  /* Шрифты */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Раскладка */
+  --container: 1120px;
+  --gutter: 24px;
+
+  /* Скругления */
+  --radius-lg: 18px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  /* Переходы */
+  --ease: cubic-bezier(0.44, 0, 0.56, 1);
+  --t-fast: 0.18s var(--ease);
+  --t-base: 0.28s var(--ease);
+}

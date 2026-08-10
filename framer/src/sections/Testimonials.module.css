@@ -1,0 +1,193 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 44px var(--gutter);
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--c-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 220px;
+  padding: 24px 72px;
+  margin: 0;
+  background-color: var(--c-bg);
+}
+
+.quote {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--c-ink);
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c-ink);
+}
+
+.role {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--c-muted);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: #2b3a4a;
+  cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast),
+    opacity var(--t-fast);
+}
+
+.arrow:hover:not(:disabled) {
+  background-color: rgba(43, 58, 74, 0.08);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrowPrev {
+  left: 0;
+}
+
+.arrowNext {
+  right: 0;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: rgba(21, 21, 21, 0.2);
+  cursor: pointer;
+  transition: background-color var(--t-fast), transform var(--t-fast);
+}
+
+.dotActive {
+  background-color: var(--c-dark);
+  transform: scale(1.2);
+}
+
+@media (max-width: 1080px) {
+  .title {
+    font-size: 32px;
+  }
+
+  .quote {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 860px) {
+  .slide {
+    padding: 24px 56px;
+  }
+}
+
+@media (max-width: 560px) {
+  .title {
+    font-size: 27px;
+  }
+
+  .quote {
+    font-size: 19px;
+  }
+
+  /* На мобильных стрелки уходят из абсолютного позиционирования
+     в отдельный ряд управления под цитатой. */
+  .slider {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'slide slide slide'
+      'prev dots next';
+    row-gap: 16px;
+    align-items: center;
+  }
+
+  .slide {
+    grid-area: slide;
+    padding: 8px 0 0;
+    min-height: 0;
+  }
+
+  .arrow {
+    position: static;
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .arrowPrev {
+    grid-area: prev;
+  }
+
+  .arrowNext {
+    grid-area: next;
+  }
+
+  .dots {
+    grid-area: dots;
+  }
+}

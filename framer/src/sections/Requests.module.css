@@ -1,0 +1,116 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+  padding: 44px var(--gutter);
+}
+
+.title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+}
+
+/* Бегущая лента карточек-запросов. */
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: marquee 56s linear infinite;
+}
+
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    /* Сдвиг на половину дублированного списка = бесшовный цикл. */
+    transform: translate3d(calc(-50% - 8px), 0, 0);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: none;
+  width: 340px;
+  min-height: 180px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background-color: var(--c-card);
+}
+
+.cardTitle {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+}
+
+.cardText {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--c-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .title {
+    font-size: 27px;
+  }
+
+  .card {
+    width: 280px;
+    min-height: 168px;
+  }
+}
