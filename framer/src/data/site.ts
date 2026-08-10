@@ -6,7 +6,7 @@
 export const site = {
   brand: {
     name: 'ANNA OVRAKH',
-    logo: '/assets/images/logo.png',
+    logo: 'assets/images/logo.png',
     logoAlt: 'Логотип Anna Ovrakh',
   },
 
@@ -26,7 +26,7 @@ export const site = {
     primaryCta: 'Записаться на сессию',
     secondaryCta: 'Узнать больше',
     secondaryHref: '#about',
-    image: '/assets/images/portrait.jpg',
+    image: 'assets/images/portrait.jpg',
     imageAlt: 'Анна Оврах, коуч ICF',
   },
 
@@ -34,7 +34,7 @@ export const site = {
     eyebrow: 'ОБО МНЕ',
     title: '8+ лет помогаю людям расти и реализовывать свой потенциал',
     text: 'Я работала с талантами на всех этапах: от поиска до развития и сопровождения изменений. Коучинг стал логичным продолжением этого пути — теперь я помогаю людям осознанно проходить перемены и использовать свой потенциал.',
-    image: '/assets/images/certificate.png',
+    image: 'assets/images/certificate.png',
     imageAlt:
       'Сертификат International Coaching Academy на имя Анны Оврах, программа Level 1',
     cards: [
